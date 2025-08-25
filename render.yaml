@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: chat-service
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: MONGODB_URI
+        value: mongodb+srv://jatinavtani345:Bc3qjk6lhyVKckn8@cluster0.nsdgddm.mongodb.net/chat-app-01
+      - key: JWT_SECRET
+        value: jatin_chat_app_secret_key_2024
+      - key: CLOUDINARY_CLOUD_NAME
+        value: ""
+      - key: CLOUDINARY_API_KEY
+        value: ""
+      - key: CLOUDINARY_API_SECRET
+        value: ""
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
